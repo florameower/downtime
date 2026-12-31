@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Downtime: racing, golf and fishing on a Game Boy Advance</title>
-<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf, fishing and pocket-sized games across thousands of planets. Play it in your browser.">
+<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf and fishing across thousands of planets, and two puzzle games. Play it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Downtime">
-<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing and two pocketfuls of small games. Play it in your browser.">
+<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing and two puzzle games. Play it in your browser.">
 <meta property="og:url" content="https://florameower.github.io/downtime/">
 <meta property="og:image" content="https://florameower.github.io/downtime/img/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The word Downtime above pictures of a race, a golfer and somebody fishing at sunset">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#season">Skip to your first season</a>
@@ -58,7 +58,7 @@
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (1 MB)</a>
+      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (630 KB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -68,8 +68,8 @@
     <a class="race" href="#racing">Racing</a>
     <a class="golf" href="#golf">Planetary Golf</a>
     <a class="fish" href="#fishing">Line of Inquiry</a>
-    <a class="docket" href="#docket">Pocket Docket</a>
-    <a class="arcade" href="#arcade">Commercial Break</a>
+    <a class="alibi" href="#alibi">Solid Alibi</a>
+    <a class="rent" href="#rent">Rent Control</a>
   </nav>
 
   <div class="bands">
@@ -123,31 +123,35 @@
     </div>
   </section>
 
-  <section class="band docket" id="docket" aria-labelledby="h-docket">
-    <img src="img/docket.png" width="720" height="480" loading="lazy" alt="A small purple handheld whose screen shows a fight with an umbrella">
+  <section class="band alibi" id="alibi" aria-labelledby="h-alibi">
+    <img src="img/alibi.png" width="720" height="480" loading="lazy" alt="A clerk in a red coat stands where a guard can see them, on the wrong side of a purple carpet">
     <div>
-      <h2 id="h-docket">Pocket Docket</h2>
-      <p>A handheld inside the handheld, with 64 short role-playing games that it invented. Three clerks, five floors, and a house rule that decides which moves are worth making.</p>
+      <h2 id="h-alibi">Solid Alibi</h2>
+      <p>A stealth puzzle where you do every job twice. First you go in red, to be noticed. Then you go in grey, to be nobody, while your first visit plays again beside you. There are ten jobs, and forty more in Overtime.</p>
       <dl>
-        <dt>D-pad</dt><dd>Walk, or pick a move</dd>
-        <dt>A</dt><dd>Do it</dd>
-        <dt>SELECT</dt><dd>In a fight, read the house rule. On a floor, change the screen's color</dd>
-        <dt>START</dt><dd>On a floor, hear the rule again and save</dd>
-        <dt>A, B, SELECT and START</dt><dd>Hold all four to put the handheld away. B alone doesn't leave this one</dd>
+        <dt>D-pad</dt><dd>Walk. Step into a guard's light in red and he'll talk to you for four seconds</dd>
+        <dt>A</dt><dd>Finish the first take, or get under the box once you have one</dd>
+        <dt>B</dt><dd>Hold to rewind</dd>
+        <dt>R</dt><dd>Hold to hurry the second take</dd>
+        <dt>START</dt><dd>A hint, if you're stuck</dd>
       </dl>
+      <p>Take the file while the ALIBI lamp is green, then get back to the vent.</p>
     </div>
   </section>
 
-  <section class="band arcade" id="arcade" aria-labelledby="h-arcade">
-    <img src="img/arcade.png" width="720" height="480" loading="lazy" alt="A paper plane under falling red chairs. The order reads: Catch 4 chairs">
+  <section class="band rent" id="rent" aria-labelledby="h-rent">
+    <img src="img/rent.png" width="720" height="480" loading="lazy" alt="Households of small tenants stacked in an unfinished building, with the rent owed on each floor">
     <div>
-      <h2 id="h-arcade">Commercial Break</h2>
-      <p>Four thousand games of five seconds each, with the order written on screen. Everything runs on the D-pad and A.</p>
+      <h2 id="h-rent">Rent Control</h2>
+      <p>Households drop into the building, and every floor pays each time one lands. A full floor is a fire hazard, so everybody on it is evicted. Nearly finish everything. There are ten buildings, and an open lease that never ends.</p>
       <dl>
-        <dt>Play the break</dt><dd>Four lives, and it gets harder</dd>
-        <dt>Channel surf</dt><dd>Pick one and read its rules</dd>
-        <dt>The pitch room</dt><dd>Watch the console invent one, then play it</dd>
+        <dt>Left, Right</dt><dd>Choose where they live</dd>
+        <dt>A, B</dt><dd>Turn them</dd>
+        <dt>Up</dt><dd>Move them in</dd>
+        <dt>Down</dt><dd>Hurry them</dd>
+        <dt>L or R</dt><dd>Put them on the waiting list, or bring the last ones back</dd>
       </dl>
+      <p>Set the pace to Relaxed on the title and nobody falls until you say so.</p>
     </div>
   </section>
   </div>
@@ -190,7 +194,7 @@
       <p id="gp">Controllers work too. Plug one in and press any button.</p>
       <p>A and B sit where they do on a real Game Boy Advance. <b>Set up controls</b> swaps them or changes any button or key. Your choices are remembered in this browser, and shared with Deep Minutes.</p>
       <p>On a phone, buttons appear under the game when you tap Play.</p>
-      <p>Hold <b>A, B, SELECT and START</b> together to leave any activity. That drops the race or round you're in the middle of. Finished ones are kept.</p>
+      <p>Hold <b>A, B, SELECT and START</b> together to leave any activity. On an activity's first screen, B does it too. Leaving drops the race, round or job you're in the middle of. Finished ones are kept.</p>
       <p>Saves stay in this browser, on this device. Clearing the site's data clears them.</p>
       <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
     </div>
@@ -201,9 +205,8 @@
       <h2>Known faults</h2>
       <ul>
         <li>It has been tested in an emulator, not on a real console.</li>
-        <li>In Commercial Break, some sponsors' cards print a long line over the next one.</li>
-        <li>Commercial Break doesn't keep your score.</li>
-        <li>A race longer than about six minutes can't be kept as a replay. Pocket Docket and Commercial Break have no replays.</li>
+        <li>A machine has finished every Solid Alibi job and every Rent Control building. People have only just started.</li>
+        <li>A race longer than about six minutes can't be kept as a replay. Solid Alibi and Rent Control have no replays.</li>
         <li>In the bumper view, a car right in front can fill much of the screen.</li>
         <li>Golf draws less detail while the view moves, and sharpens when it stops.</li>
         <li>A replay kept in this version may not run in a later one.</li>
@@ -212,12 +215,9 @@
     <div>
       <h2>Not here yet</h2>
       <p>No dates. The Firm has been burned by dates.</p>
-      <h3>Being worked on</h3>
+      <h3>Planned</h3>
       <ul>
-        <li>The newer handheld from Deep Minutes, with its hand-made games. It replaces Pocket Docket and Commercial Break</li>
-      </ul>
-      <h3 style="margin-top:1.2rem">Planned</h3>
-      <ul>
+        <li>Six more small games beside Solid Alibi and Rent Control</li>
         <li>A driver's seat view for racing</li>
       </ul>
       <h3 style="margin-top:1.2rem">Ideas, not promises</h3>

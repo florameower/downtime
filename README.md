@@ -1,6 +1,6 @@
 # Downtime
 
-Racing, golf, fishing and pocket-sized games on one Game Boy Advance cartridge.
+Racing, golf, fishing and two puzzle games on one Game Boy Advance cartridge.
 
 **Play it in your browser: https://florameower.github.io/downtime/**
 

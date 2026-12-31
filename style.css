@@ -1,11 +1,11 @@
 @font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(fonts/atkinson-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(fonts/atkinson-700.woff2) format("woff2");font-display:swap}
-/* five activities, five colors: the same ones as the stripes on the game's first menu */
+/* five activities, five colors, taken from the game */
 :root{
   color-scheme:light;
   --day:#ffcb2e;--ink:#1b1933;--white:#fff;
-  --race:#c93a22;--golf:#2c7a34;--fish:#1d5ea8;--docket:#dfe7a4;--arcade:#7f52b8;
+  --race:#c93a22;--golf:#2c7a34;--fish:#1d5ea8;--alibi:#54409a;--rent:#f4a04c;
   /* names that the controls panel and touch buttons use */
   --night:#1b1933;--floor:#2f2c55;--rule:#6460a0;--paper:#fff;--quiet:#d3d0ea;--sun:#ffcb2e;--chair:#ff7a5c;--sky:#9fd0ff;
   --display:Shrikhand,"Cooper Black","Georgia",serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;
@@ -52,7 +52,7 @@ header p{margin:0;font-size:1.2rem}
 .menu a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .menu a:focus-visible,.band a:focus-visible{outline-offset:-5px}
 .race{background:var(--race);color:var(--white)}.golf{background:var(--golf);color:var(--white)}.fish{background:var(--fish);color:var(--white)}
-.docket{background:var(--docket);color:var(--ink)}.arcade{background:var(--arcade);color:var(--white)}
+.alibi{background:var(--alibi);color:var(--white)}.rent{background:var(--rent);color:var(--ink)}
 /* one band per activity, its picture running off the edge of the page */
 .band{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;scroll-margin-top:0}
 .band>div{padding:clamp(1.6rem,3.6vw,3.2rem) var(--edge);max-width:44rem}
