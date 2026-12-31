@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Downtime: racing, golf and fishing on a Game Boy Advance</title>
+<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf, fishing and pocket-sized games across thousands of planets. Play it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Downtime">
+<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing and two pocketfuls of small games. Play it in your browser.">
+<meta property="og:url" content="https://florameower.github.io/downtime/">
+<meta property="og:image" content="https://florameower.github.io/downtime/img/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word Downtime above pictures of a race, a golfer and somebody fishing at sunset">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#season">Skip to your first season</a>
+<main>
+  <header>
+    <h1>Downtime</h1>
+    <div>
+      <p>Your leave has been approved. Race a season, play nine holes in low gravity, or fish a lake that turns out to be paperwork. None of it is billable.</p>
+      <p class="alpha"><b>This is an early version.</b> Everything on the menu can be played. A later build may not open an old save.</p>
+    </div>
+  </header>
+
+  <section class="play" aria-label="Play Downtime">
+    <div id="console" data-rom="downtime.gba" data-name="downtime" data-id="44170077" data-player="player/">
+      <div id="screen">
+        <div id="game"></div>
+        <button id="play" type="button"><span>Play Downtime</span></button>
+      </div>
+      <div id="pad" aria-label="Touch buttons">
+        <button type="button" class="l" data-b="10">L</button>
+        <button type="button" class="r" data-b="11">R</button>
+        <div class="cross">
+          <button type="button" class="up" data-b="4" aria-label="Up">▲</button>
+          <button type="button" class="left" data-b="6" aria-label="Left">◀</button>
+          <button type="button" class="right" data-b="7" aria-label="Right">▶</button>
+          <button type="button" class="down" data-b="5" aria-label="Down">▼</button>
+        </div>
+        <div class="ab">
+          <button type="button" class="b" data-b="0">B</button>
+          <button type="button" class="a" data-b="8">A</button>
+        </div>
+        <div class="mid">
+          <button type="button" data-b="2">SELECT</button>
+          <button type="button" data-b="3">START</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Loads about 3 MB. The game saves in this browser.</p>
+    <p class="actions">
+      <button id="combo" type="button" data-live hidden>Back to the Downtime menu</button>
+      <button class="setup" type="button" hidden>Set up controls</button>
+      <button id="full" type="button" data-live hidden>Full screen</button>
+      <button id="pic" type="button" data-live hidden>Save a picture</button>
+      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (1 MB)</a>
+    </p>
+    <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
+    <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
+  </section>
+
+  <nav class="menu" aria-label="Activities">
+    <a class="race" href="#racing">Racing</a>
+    <a class="golf" href="#golf">Planetary Golf</a>
+    <a class="fish" href="#fishing">Line of Inquiry</a>
+    <a class="docket" href="#docket">Pocket Docket</a>
+    <a class="arcade" href="#arcade">Commercial Break</a>
+  </nav>
+
+  <div class="bands">
+  <section class="band race" id="racing" aria-labelledby="h-race">
+    <img src="img/race.png" width="720" height="480" alt="A white car at the back of an eight-car grid, under pink mountains">
+    <div>
+      <h2 id="h-race">Racing</h2>
+      <p>Circuits against seven rivals, rally stages against the clock, and whole seasons of either. Rivals have names and manners: polite, tidy, pushy or spiteful.</p>
+      <dl>
+        <dt>Left, Right</dt><dd>Steer</dd>
+        <dt>A or R</dt><dd>Drive</dd>
+        <dt>B or Down</dt><dd>Brake. Hold it when you've stopped to back up</dd>
+        <dt>L</dt><dd>Handbrake</dd>
+        <dt>SELECT</dt><dd>View from behind, or from the bumper</dd>
+        <dt>START</dt><dd>Pause, or leave the race</dd>
+      </dl>
+      <p>With Help on Easy or Normal, the line on the road is green for go, gold for lift and red for brake.</p>
+    </div>
+  </section>
+
+  <section class="band golf" id="golf" aria-labelledby="h-golf">
+    <img src="img/golf.png" width="720" height="480" loading="lazy" alt="A golfer at the top of the swing, with the power meter below">
+    <div>
+      <h2 id="h-golf">Planetary Golf</h2>
+      <p>Three holes or nine, on a course that belongs to the planet you're on. Gravity, air and grass change with it. A gold ring shows where the ball lands and a cross shows where it stops.</p>
+      <dl>
+        <dt>Left, Right</dt><dd>Aim</dd>
+        <dt>Up, Down</dt><dd>How far</dd>
+        <dt>A</dt><dd>Start the swing, stop the power on the gold mark, then stop on the white</dd>
+        <dt>B</dt><dd>Look at where it lands, or from behind the hole on the green</dd>
+        <dt>SELECT</dt><dd>Ask the caddie</dd>
+        <dt>R and D-pad</dt><dd>Up and Down change club, Left and Right bend the shot</dd>
+      </dl>
+      <p>Prefer one motion to three taps? Set Swing to Pull and push: hold Down to draw back, let go, then press Up.</p>
+    </div>
+  </section>
+
+  <section class="band fish" id="fishing" aria-labelledby="h-fish">
+    <img src="img/fishing.png" width="720" height="480" loading="lazy" alt="Somebody in a hat fishing under a violet sunset, a red folding chair beside them">
+    <div>
+      <h2 id="h-fish">Line of Inquiry</h2>
+      <p>Unhurried fishing with permits to fill. There are 29 kinds of world to do it on, and some of them hold water. What you land can move into the office tank.</p>
+      <dl>
+        <dt>A</dt><dd>Cast. When the float goes right under, press it, then hold it to reel</dd>
+        <dt>Left, Right</dt><dd>Lean against the fish. If it runs left, lean right</dd>
+        <dt>Down</dt><dd>Lower the rod when it jumps</dd>
+        <dt>B</dt><dd>Change bait on the shore, twitch it in the water</dd>
+        <dt>START</dt><dd>Leave, from the shore</dd>
+      </dl>
+      <p>Let go of A if the line gets too tight.</p>
+    </div>
+  </section>
+
+  <section class="band docket" id="docket" aria-labelledby="h-docket">
+    <img src="img/docket.png" width="720" height="480" loading="lazy" alt="A small purple handheld whose screen shows a fight with an umbrella">
+    <div>
+      <h2 id="h-docket">Pocket Docket</h2>
+      <p>A handheld inside the handheld, with 64 short role-playing games that it invented. Three clerks, five floors, and a house rule that decides which moves are worth making.</p>
+      <dl>
+        <dt>D-pad</dt><dd>Walk, or pick a move</dd>
+        <dt>A</dt><dd>Do it</dd>
+        <dt>SELECT</dt><dd>In a fight, read the house rule. On a floor, change the screen's color</dd>
+        <dt>START</dt><dd>On a floor, hear the rule again and save</dd>
+        <dt>A, B, SELECT and START</dt><dd>Hold all four to put the handheld away. B alone doesn't leave this one</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band arcade" id="arcade" aria-labelledby="h-arcade">
+    <img src="img/arcade.png" width="720" height="480" loading="lazy" alt="A paper plane under falling red chairs. The order reads: Catch 4 chairs">
+    <div>
+      <h2 id="h-arcade">Commercial Break</h2>
+      <p>Four thousand games of five seconds each, with the order written on screen. Everything runs on the D-pad and A.</p>
+      <dl>
+        <dt>Play the break</dt><dd>Four lives, and it gets harder</dd>
+        <dt>Channel surf</dt><dd>Pick one and read its rules</dd>
+        <dt>The pitch room</dt><dd>Watch the console invent one, then play it</dd>
+      </dl>
+    </div>
+  </section>
+  </div>
+
+  <section class="plain first" id="season" aria-labelledby="h-season">
+    <h2 id="h-season">Your first season</h2>
+    <ol>
+      <li><b>Pick a planet.</b> Left and Right on the first menu. Planet 1 is a good place to start.</li>
+      <li><b>Open Racing and set Event to Race season.</b> Leave Level on Trainee and Help on Easy, then press START.</li>
+      <li><b>Qualify.</b> One timed lap decides where you start. The fastest driver gets a point.</li>
+      <li><b>Race the sprint, then the feature.</b> A win is worth 15 points and eighth place is worth 3. You need 8 at each Trainee meeting. If you fall short, you run that meeting again and lose nothing else.</li>
+      <li><b>Press SELECT on the results to keep a replay.</b> There are six places, shared with golf and fishing.</li>
+      <li><b>Stop whenever you like.</b> The season is saved after every race and waits for you.</li>
+      <li><b>Move up.</b> Trainee is three meetings, Associate is four, and finishing an Associate season opens Partner, which is six.</li>
+    </ol>
+    <div>
+      <img src="img/season.png" width="720" height="480" loading="lazy" alt="Meeting 1 of 3 at Ledger Harbor: qualifying, a sprint race and a feature race. You need 8 points here">
+      <p class="note">A rally season works the same way without the qualifying. You drive two to four stages against fifteen others, and the top six on total time go on.</p>
+      <p class="note">Some planets won't have racing. The residents have objected, or the road would melt. The network's own venues are open everywhere.</p>
+    </div>
+  </section>
+
+  <section class="plain sun two" aria-labelledby="h-keys">
+    <div>
+      <h2 id="h-keys">Which key is which</h2>
+      <table>
+        <thead><tr><th scope="col">Button</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">D-pad</th><td>Arrow keys</td><td>Stick or D-pad</td></tr>
+          <tr><th scope="row">A</th><td>X</td><td>Right-hand button, A on a Super Nintendo pad</td></tr>
+          <tr><th scope="row">B</th><td>Z</td><td>Bottom button, B on a Super Nintendo pad</td></tr>
+          <tr><th scope="row">L and R</th><td>Q and E</td><td>Shoulder buttons</td></tr>
+          <tr><th scope="row">START</th><td>Enter</td><td>Start or Menu</td></tr>
+          <tr><th scope="row">SELECT</th><td>V</td><td>Select or View</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Controllers and saves</h2>
+      <p id="gp">Controllers work too. Plug one in and press any button.</p>
+      <p>A and B sit where they do on a real Game Boy Advance. <b>Set up controls</b> swaps them or changes any button or key. Your choices are remembered in this browser, and shared with Deep Minutes.</p>
+      <p>On a phone, buttons appear under the game when you tap Play.</p>
+      <p>Hold <b>A, B, SELECT and START</b> together to leave any activity. That drops the race or round you're in the middle of. Finished ones are kept.</p>
+      <p>Saves stay in this browser, on this device. Clearing the site's data clears them.</p>
+      <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
+    </div>
+  </section>
+
+  <section class="plain two" aria-label="Known faults and what comes next">
+    <div>
+      <h2>Known faults</h2>
+      <ul>
+        <li>It has been tested in an emulator, not on a real console.</li>
+        <li>In Commercial Break, some sponsors' cards print a long line over the next one.</li>
+        <li>Commercial Break doesn't keep your score.</li>
+        <li>A race longer than about six minutes can't be kept as a replay. Pocket Docket and Commercial Break have no replays.</li>
+        <li>In the bumper view, a car right in front can fill much of the screen.</li>
+        <li>Golf draws less detail while the view moves, and sharpens when it stops.</li>
+        <li>A replay kept in this version may not run in a later one.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Not here yet</h2>
+      <p>No dates. The Firm has been burned by dates.</p>
+      <h3>Being worked on</h3>
+      <ul>
+        <li>The newer handheld from Deep Minutes, with its hand-made games. It replaces Pocket Docket and Commercial Break</li>
+      </ul>
+      <h3 style="margin-top:1.2rem">Planned</h3>
+      <ul>
+        <li>A driver's seat view for racing</li>
+      </ul>
+      <h3 style="margin-top:1.2rem">Ideas, not promises</h3>
+      <ul>
+        <li>Pit stops, damage and repairs</li>
+        <li>Golf against somebody</li>
+        <li>Boats, and more of the shore to walk</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plain deep" aria-labelledby="h-deep">
+    <div>
+      <h2 id="h-deep">Back to work</h2>
+      <p>Downtime is the afternoon off from <a href="https://florameower.github.io/fifth-chair/deep-minutes/">Deep Minutes</a>, a dungeon crawl through offices that are invented while you play. That game carries Downtime on its first menu, and an outing between cases takes a little off your Heat. The two keep separate saves.</p>
+      <p class="actions left"><a style="background:var(--day);color:var(--ink);border-color:var(--day)" href="https://florameower.github.io/fifth-chair/deep-minutes/">Play Deep Minutes</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Murder, Incorporated has never hurt anyone. Its only crime is filing. It is the firm at the center of <a href="https://emeraldconspiracy.wordpress.com">The Emerald Conspiracy</a>.</p>
+  <p>All persons, firms and sponsors here are fictional. Game Boy Advance and Super Nintendo are trademarks of Nintendo, which has no connection with this game. The browser version runs on <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (<a href="player/LICENSE">GPL-3.0</a>) with the <a href="https://mgba.io">mGBA</a> core (MPL-2.0), both kept on this site. <a href="player/NOTICE.txt">Licenses and source code of the player</a>. This page loads nothing from anywhere else, and doesn't count or track you.</p>
+</footer>
+<script src="controls.js?v=1"></script>
+<script src="play.js?v=1"></script>
+</body>
+</html>

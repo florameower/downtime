@@ -1,0 +1,131 @@
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(fonts/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(fonts/atkinson-700.woff2) format("woff2");font-display:swap}
+/* five activities, five colors: the same ones as the stripes on the game's first menu */
+:root{
+  color-scheme:light;
+  --day:#ffcb2e;--ink:#1b1933;--white:#fff;
+  --race:#c93a22;--golf:#2c7a34;--fish:#1d5ea8;--docket:#dfe7a4;--arcade:#7f52b8;
+  /* names that the controls panel and touch buttons use */
+  --night:#1b1933;--floor:#2f2c55;--rule:#6460a0;--paper:#fff;--quiet:#d3d0ea;--sun:#ffcb2e;--chair:#ff7a5c;--sky:#9fd0ff;
+  --display:Shrikhand,"Cooper Black","Georgia",serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;
+  --edge:clamp(18px,5vw,72px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--day);color:var(--ink);font:400 1.09rem/1.55 var(--body)}
+.skip{position:absolute;left:-999px;background:var(--ink);color:var(--day);padding:.6em 1em;z-index:5}
+.skip:focus{left:8px;top:8px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h1{margin:0;font-size:clamp(3.6rem,10.5vw,8.4rem);line-height:.9;letter-spacing:-.01em}
+h2{margin:0 0 .5rem;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.05}
+h3{margin:0 0 .3rem;font-size:1.5rem;line-height:1.15}
+p{margin:0 0 .9rem;max-width:62ch}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+[hidden]{display:none!important}
+header,.play{padding-inline:var(--edge)}
+.plain,footer{padding-inline:max(var(--edge),calc((100vw - 1136px)/2))}
+header{display:grid;grid-template-columns:max-content minmax(0,27em);gap:1rem clamp(1.5rem,5vw,4rem);align-items:end;justify-content:space-between;max-width:1280px;margin:auto;padding-block:clamp(1.2rem,3vw,2.4rem) 1.4rem}
+header p{margin:0;font-size:1.2rem}
+.alpha{font-size:1.05rem!important;margin-top:.6rem!important}
+.play{padding-bottom:1.6rem}
+#screen{position:relative;aspect-ratio:3/2;width:min(100%,108vh,960px);margin:auto;background:#000 url(img/title.png) center/cover;image-rendering:pixelated}
+#screen.live{background-image:none}
+#game{width:100%;height:100%}
+#play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:start end;padding:2.2% 3.2% 0}
+#play span{background:var(--day);color:var(--ink);font:400 clamp(1.15rem,3vw,1.9rem)/1 var(--display);padding:.55em 1em .6em}
+#play:hover span{background:var(--white)}
+#play:disabled{cursor:progress}
+#play:focus-visible{outline-offset:-6px;color:var(--day)}
+#status{text-align:center;margin:.8rem auto .6rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:none}
+.actions a,.actions button{font:700 1.02rem/1.2 var(--body);color:var(--white);background:var(--ink);border:2px solid var(--ink);padding:.7em 1em;text-decoration:none;cursor:pointer}
+.actions a:hover,.actions button:hover{background:var(--white);color:var(--ink)}
+.actions.left{justify-content:flex-start;margin:1rem 0 0}
+.play .note{text-align:center;margin-inline:auto}
+/* the menu: jump to an activity */
+.menu{display:grid;grid-template-columns:repeat(5,1fr)}
+.menu a{padding:1rem clamp(.6rem,1.6vw,1.4rem);font:400 clamp(1.05rem,1.8vw,1.5rem)/1.1 var(--display);text-decoration:none}
+.menu a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.menu a:focus-visible,.band a:focus-visible{outline-offset:-5px}
+.race{background:var(--race);color:var(--white)}.golf{background:var(--golf);color:var(--white)}.fish{background:var(--fish);color:var(--white)}
+.docket{background:var(--docket);color:var(--ink)}.arcade{background:var(--arcade);color:var(--white)}
+/* one band per activity, its picture running off the edge of the page */
+.band{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;scroll-margin-top:0}
+.band>div{padding:clamp(1.6rem,3.6vw,3.2rem) var(--edge);max-width:44rem}
+.band:nth-of-type(even)>img{order:2}
+.band:nth-of-type(even)>div{justify-self:end}
+@media (min-width:861px){.band>img{margin-block:clamp(1rem,2.6vw,2.2rem)}}
+.band p:last-child{margin-bottom:0}
+dl{margin:.2rem 0 1rem;display:grid;grid-template-columns:fit-content(8.5em) 1fr;gap:.42rem 1rem}
+dt{font-weight:700}
+dd{margin:0}
+.plain{background:var(--white);padding-block:clamp(2.4rem,5vw,4.4rem)}
+.first{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem clamp(2rem,5vw,4rem);align-items:start}
+.first>h2{grid-column:1/-1;margin-bottom:0}
+.first ol{margin:0;padding-left:1.7em}
+.first li{margin:0 0 .8em}
+.first li::marker{font:400 1.35em/1 var(--display);color:var(--race)}
+.first .note{margin-top:.8rem}
+.sun{background:var(--day)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;font-weight:400;padding:.5em .9em .5em 0;vertical-align:top;border-top:2px solid var(--ink)}
+thead th{border:0;font-weight:400}
+tbody th{font-weight:700}
+ul{margin:0;padding-left:1.15em}
+ul li{margin:.4em 0;max-width:60ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem clamp(2rem,5vw,4rem)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem clamp(1.4rem,3vw,2.6rem);margin-top:1.2rem}
+.deep{background:var(--ink);color:var(--white);padding-block:clamp(2.4rem,5vw,4.4rem)}
+.deep h2{color:var(--day)}
+footer{background:var(--ink);color:var(--quiet);padding-bottom:3rem;font-size:1rem}
+footer p{max-width:84ch}
+/* touch buttons */
+#pad{display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad button{touch-action:none;font:700 1rem/1 var(--body);color:var(--paper);background:var(--floor);border:1px solid var(--rule);padding:0;min-height:44px}
+#pad button.on{background:var(--chair);color:var(--night)}
+.cross{grid-area:x;display:grid;grid-template:repeat(3,54px)/repeat(3,54px);justify-content:start}
+.cross .up{grid-area:1/2}.cross .left{grid-area:2/1}.cross .right{grid-area:2/3}.cross .down{grid-area:3/2}
+.ab{grid-area:ab;display:grid;grid-template:repeat(2,72px)/repeat(2,72px);justify-content:end;align-content:center}
+.ab button{border-radius:50%;font-size:1.4rem!important}
+.ab .b{grid-area:2/1}.ab .a{grid-area:1/2}
+.mid{grid-area:m;display:flex;gap:10px;justify-content:center}
+.mid button{width:96px}
+#pad .l{grid-area:l}#pad .r{grid-area:r}
+@media all{
+  .touch #pad{display:grid;grid-template:"l r" 46px "x ab" auto "m m" 46px/1fr 1fr;gap:12px;padding:12px 0 4px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #console.touch{display:grid;grid-template-columns:168px minmax(0,1fr) 168px;gap:0 8px;align-items:center;background:var(--night)}
+  .touch #screen{grid-column:2;grid-row:1;width:min(100%,144vh)}
+  .touch #pad{display:contents}
+  #pad .l{grid-column:1;grid-row:1;align-self:start;grid-area:auto;grid-column:1;grid-row:1}
+  #pad .r{grid-area:auto;grid-column:3;grid-row:1;align-self:start}
+  .cross{grid-area:auto;grid-column:1;grid-row:1;align-self:center;margin-top:34px}
+  .ab{grid-area:auto;grid-column:3;grid-row:1;align-self:center;margin-top:10px}
+  .mid{grid-area:auto;grid-column:1/-1;grid-row:2;padding-top:6px}
+}
+#console:fullscreen{background:var(--night);display:grid;align-content:center;padding:8px}
+#console:fullscreen #screen{width:min(100%,146vh)}
+/* the panel is dark on a light page */
+#setup{color-scheme:dark}
+#setup h2{color:var(--sun);font-size:2rem}
+#setup td,#setup th{border-top:1px solid var(--rule)}
+#setup thead th{border:0;color:var(--quiet)}
+#setup .actions button{background:var(--floor);border:1px solid var(--rule);color:var(--paper)}
+#setup .actions button:hover:enabled{background:var(--sun);border-color:var(--sun);color:var(--night)}
+#setup :focus-visible{outline-color:var(--sky)}
+#pad button{color:var(--paper)}
+@media (max-width:860px){
+  header,.band,.first,.two,.three{grid-template-columns:minmax(0,1fr)}
+  .band:nth-of-type(even)>img{order:0}
+  .band:nth-of-type(even)>div{justify-self:start}
+  .menu{grid-template-columns:1fr 1fr}
+  .menu a:last-child{grid-column:1/-1}
+}
+@media (max-width:480px){.band dl{grid-template-columns:1fr;gap:0}.band dd{margin-bottom:.55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#game .ejs_virtualGamepad_open{display:none!important}
