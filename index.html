@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Downtime: racing, golf and fishing on a Game Boy Advance</title>
-<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf and fishing across thousands of planets, and two puzzle games. Play it in your browser.">
+<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf and fishing across thousands of planets, two puzzle games and a dungeon crawl. Play it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Downtime">
-<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing and two puzzle games. Play it in your browser.">
+<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing, two puzzle games and a dungeon crawl. Play it in your browser.">
 <meta property="og:url" content="https://florameower.github.io/downtime/">
 <meta property="og:image" content="https://florameower.github.io/downtime/img/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The word Downtime above pictures of a race, a golfer and somebody fishing at sunset">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#season">Skip to your first season</a>
@@ -22,7 +22,7 @@
   <header>
     <h1>Downtime</h1>
     <div>
-      <p>Your leave has been approved. Race a season, play nine holes in low gravity, or fish a lake that turns out to be paperwork. None of it is billable.</p>
+      <p>Your leave has been approved. Race a season, play nine holes in low gravity, or fish a lake that turns out to be paperwork. None of it is billable. The menu plays you a lounge tune while you decide.</p>
       <p class="alpha"><b>This is an early version.</b> Everything on the menu can be played. A later build may not open an old save.</p>
     </div>
   </header>
@@ -58,7 +58,7 @@
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (630 KB)</a>
+      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (710 KB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -70,6 +70,7 @@
     <a class="fish" href="#fishing">Line of Inquiry</a>
     <a class="alibi" href="#alibi">Solid Alibi</a>
     <a class="rent" href="#rent">Rent Control</a>
+    <a class="item" href="#itemized">Itemized</a>
   </nav>
 
   <div class="bands">
@@ -80,9 +81,9 @@
       <p>Circuits against seven rivals, rally stages against the clock, and whole seasons of either. Rivals have names and manners: polite, tidy, pushy or spiteful.</p>
       <dl>
         <dt>Left, Right</dt><dd>Steer</dd>
-        <dt>A or R</dt><dd>Drive</dd>
+        <dt>A or L</dt><dd>Drive</dd>
         <dt>B or Down</dt><dd>Brake. Hold it when you've stopped to back up</dd>
-        <dt>L</dt><dd>Handbrake</dd>
+        <dt>R</dt><dd>Handbrake. In a rally, a tap swings the tail round a tight bend</dd>
         <dt>SELECT</dt><dd>View from behind, or from the bumper</dd>
         <dt>START</dt><dd>Pause, or leave the race</dd>
       </dl>
@@ -154,6 +155,23 @@
       <p>Set the pace to Relaxed on the title and nobody falls until you say so.</p>
     </div>
   </section>
+
+  <section class="band item" id="itemized" aria-labelledby="h-item">
+    <img src="img/itemized.png" width="720" height="480" loading="lazy" alt="An office archive from above. Somebody in a blue waistcoat meets a paper jam in a doorway, with cash and a memo lying behind it">
+    <div>
+      <h2 id="h-item">Itemized</h2>
+      <p>A dungeon crawl with paperwork. Go down into the archive, find the one thing you were sent for and bring it back up. A clerk on every staircase taxes what you declare. Hide something and it's free, until the Auditor comes to look for it. There are ten cases, and walk-ins whenever you like.</p>
+      <dl>
+        <dt>D-pad</dt><dd>Walk. Walk into somebody to hit them. Nobody moves until you do</dd>
+        <dt>A</dt><dd>Pick things up, and take the stairs</dd>
+        <dt>B</dt><dd>Your bag</dd>
+        <dt>L</dt><dd>Go to the next place you haven't seen, then to the stairs</dd>
+        <dt>R</dt><dd>Who's in sight, and what they do to you</dd>
+        <dt>SELECT</dt><dd>The map</dd>
+      </dl>
+      <p>If you've drunk it, read it or worn it out by the time the Auditor arrives, the Auditor pays you.</p>
+    </div>
+  </section>
   </div>
 
   <section class="plain first" id="season" aria-labelledby="h-season">
@@ -205,8 +223,8 @@
       <h2>Known faults</h2>
       <ul>
         <li>It has been tested in an emulator, not on a real console.</li>
-        <li>A machine has finished every Solid Alibi job and every Rent Control building. People have only just started.</li>
-        <li>A race longer than about six minutes can't be kept as a replay. Solid Alibi and Rent Control have no replays.</li>
+        <li>A machine has finished every Solid Alibi job, every Rent Control building and every Itemized case. People have only just started.</li>
+        <li>A race longer than about six minutes can't be kept as a replay. Solid Alibi, Rent Control and Itemized have no replays.</li>
         <li>In the bumper view, a car right in front can fill much of the screen.</li>
         <li>Golf draws less detail while the view moves, and sharpens when it stops.</li>
         <li>Replays don't always survive an update. Fishing replays kept before December 31 won't play in this version.</li>
@@ -217,7 +235,7 @@
       <p>No dates. The Firm has been burned by dates.</p>
       <h3>Planned</h3>
       <ul>
-        <li>Six more small games beside Solid Alibi and Rent Control</li>
+        <li>Five more small games beside Solid Alibi, Rent Control and Itemized</li>
         <li>A driver's seat view for racing</li>
       </ul>
       <h3 style="margin-top:1.2rem">Ideas, not promises</h3>
