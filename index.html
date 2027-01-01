@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Downtime: racing, golf and fishing on a Game Boy Advance</title>
-<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf and fishing across thousands of planets, two puzzle games and a dungeon crawl. Play it in your browser.">
+<meta name="description" content="An afternoon off, on one Game Boy Advance cartridge. Racing seasons, golf and fishing across thousands of planets, eight small games to play in between. Play it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Downtime">
-<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing, two puzzle games and a dungeon crawl. Play it in your browser.">
+<meta property="og:description" content="An afternoon off, on one Game Boy Advance cartridge. Racing, golf, fishing, eight small games to play in between. Play it in your browser.">
 <meta property="og:url" content="https://florameower.github.io/downtime/">
 <meta property="og:image" content="https://florameower.github.io/downtime/img/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The word Downtime above pictures of a race, a golfer and somebody fishing at sunset">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#season">Skip to your first season</a>
@@ -58,7 +58,7 @@
       <button class="setup" type="button" hidden>Set up controls</button>
       <button id="full" type="button" data-live hidden>Full screen</button>
       <button id="pic" type="button" data-live hidden>Save a picture</button>
-      <a class="get" href="downtime.gba" download="downtime.gba">Download the game (710 KB)</a>
+      <a class="get" href="downtime.gba?v=2" download="downtime.gba">Download the game (885 KB)</a>
     </p>
     <p class="note">The download is a Game Boy Advance ROM. Open it in an emulator such as <a href="https://mgba.io">mGBA</a>.</p>
     <noscript><p class="note">The player on this page needs JavaScript. The download works without it.</p></noscript>
@@ -71,6 +71,11 @@
     <a class="alibi" href="#alibi">Solid Alibi</a>
     <a class="rent" href="#rent">Rent Control</a>
     <a class="item" href="#itemized">Itemized</a>
+    <a class="glass" href="#glass">Glass Witness</a>
+    <a class="over" href="#overdue">Overdue</a>
+    <a class="late" href="#lateral">Lateral Move</a>
+    <a class="plant" href="#planted">Planted Evidence</a>
+    <a class="client" href="#clients">Pocket Clients</a>
   </nav>
 
   <div class="bands">
@@ -173,6 +178,86 @@
       <p>If you've drunk it, read it or worn it out by the time the Auditor arrives, the Auditor pays you.</p>
     </div>
   </section>
+
+  <section class="band glass" id="glass" aria-labelledby="h-glass">
+    <img src="img/glass.png" width="720" height="480" loading="lazy" alt="A doorman in a red coat and boxing gloves reels in a courtroom ring, with the words: That's a lie!">
+    <div>
+      <h2 id="h-glass">Glass Witness</h2>
+      <p>Boxing in a courtroom. Read the case file, then get in the ring. Every punch comes with a statement. If it's true, dodge it. If it's a lie, hit it. There are eight witnesses, and the facts change every time you fight.</p>
+      <dl>
+        <dt>Left, Right</dt><dd>Step aside</dd>
+        <dt>Down</dt><dd>Duck</dd>
+        <dt>A or B</dt><dd>Swing</dd>
+        <dt>L or R</dt><dd>Hold to look at the file</dd>
+        <dt>START</dt><dd>Pause</dd>
+      </dl>
+      <p>Set the pace to Relaxed on the title for more time to read, and a hint about which way to go.</p>
+    </div>
+  </section>
+
+  <section class="band over" id="overdue" aria-labelledby="h-overdue">
+    <img src="img/overdue.png" width="720" height="480" loading="lazy" alt="A small island from above, with a librarian at a desk, a rabbit and a pond. A slip at the top says a stepladder is due in nine screens">
+    <div>
+      <h2 id="h-overdue">Overdue</h2>
+      <p>An island adventure on a library card. You wash up inside a book that's 122 years late, and somebody has to hand it in. Borrow one tool at a time, and bring it back before the loan runs out. There are eight islands.</p>
+      <dl>
+        <dt>D-pad</dt><dd>Walk</dd>
+        <dt>A</dt><dd>Swing your newspaper, talk, and wind cranks</dd>
+        <dt>B</dt><dd>Use what you've borrowed</dd>
+        <dt>SELECT</dt><dd>The map</dd>
+        <dt>START</dt><dd>Pause, or send the tool home early</dd>
+      </dl>
+      <p>Four stamps from the reading rooms open the way to the returns box. The clock stops while you're in one.</p>
+    </div>
+  </section>
+
+  <section class="band late" id="lateral" aria-labelledby="h-lateral">
+    <img src="img/lateral.png" width="720" height="480" loading="lazy" alt="An office at night where mugs of coffee circle a round table with an eye in it. The line below says: The meeting. Shoot between the mugs">
+    <div>
+      <h2 id="h-lateral">Lateral Move</h2>
+      <p>You're a temp with one envelope for the top floor. Explore the tower, sideways and up, and mind what HR offers. Every promotion gives you one perk and takes another. There are eight offices of 48 rooms.</p>
+      <dl>
+        <dt>Left, Right</dt><dd>Walk</dd>
+        <dt>A</dt><dd>Jump. With Down, drop through a grating</dd>
+        <dt>B</dt><dd>Fire your stapler. Hold Up to aim at the ceiling</dd>
+        <dt>Up</dt><dd>At a desk in HR, swap your perks</dd>
+        <dt>R</dt><dd>Dash, while you have the perk for it</dd>
+        <dt>SELECT</dt><dd>The map</dd>
+      </dl>
+      <p>Four signatures open the top floor. The map shows which perk each way through wants.</p>
+    </div>
+  </section>
+
+  <section class="band plant" id="planted" aria-labelledby="h-planted">
+    <img src="img/planted.png" width="720" height="480" loading="lazy" alt="A small farm with a pink-roofed house, where red shoes are ripening on tilled ground">
+    <div>
+      <h2 id="h-planted">Planted Evidence</h2>
+      <p>Your grandfather left you a farm where nothing grows but evidence. The county tells you who did it, and you grow the reasons. Water a footprint every day and it's a big boot. Miss a day and it's a dainty shoe. There are eight cases.</p>
+      <dl>
+        <dt>A</dt><dd>Till, water, pick, weed and talk</dd>
+        <dt>B</dt><dd>Plant, or use what's in your hand</dd>
+        <dt>L, R</dt><dd>Change what's in your hand</dd>
+        <dt>SELECT</dt><dd>The book of suspects</dd>
+        <dt>START</dt><dd>Pause</dd>
+      </dl>
+      <p>The trial is on the last day, and one suspect has to be well ahead. Your bed ends the day.</p>
+    </div>
+  </section>
+
+  <section class="band client" id="clients" aria-labelledby="h-clients">
+    <img src="img/clients.png" width="720" height="480" loading="lazy" alt="A frog in an armchair faces a termite reading a newspaper, above a menu of moves that includes Sign it">
+    <div>
+      <h2 id="h-clients">Pocket Clients</h2>
+      <p>Collect 24 clients, in writing. Each one has a clause of small print, and it matters more than hitting hard. Wear a client down, pick which clause it signs with, and take your team of three through eight towns.</p>
+      <dl>
+        <dt>D-pad</dt><dd>Walk, and choose</dd>
+        <dt>A</dt><dd>Talk, and say yes</dd>
+        <dt>SELECT</dt><dd>In a fight, read both sides' small print</dd>
+        <dt>START</dt><dd>Your files, and a taxi to any town you've been to</dd>
+      </dl>
+      <p>Beating somebody for the first time lifts your whole firm a level, so there's nothing to grind.</p>
+    </div>
+  </section>
   </div>
 
   <section class="plain first" id="season" aria-labelledby="h-season">
@@ -214,6 +299,7 @@
       <p>A and B sit where they do on a real Game Boy Advance. <b>Set up controls</b> swaps them or changes any button or key. Your choices are remembered in this browser, and shared with Deep Minutes.</p>
       <p>On a phone, buttons appear under the game when you tap Play.</p>
       <p>Hold <b>A, B, SELECT and START</b> together to leave any activity. On an activity's first screen, B does it too. Leaving drops the race, short round or job you're in the middle of. Finished ones are kept, and so are a half-filled fishing permit and every hole you've finished on the golf tour or in a round of eighteen.</p>
+      <p>The eight small games can read their words aloud. Press START in any of them, then SELECT. It's off until you ask, and the game remembers.</p>
       <p>Saves stay in this browser, on this device. Clearing the site's data clears them.</p>
       <p class="actions left"><button class="setup" type="button" hidden>Set up controls</button></p>
     </div>
@@ -224,8 +310,9 @@
       <h2>Known faults</h2>
       <ul>
         <li>It has been tested in an emulator, not on a real console.</li>
-        <li>A machine has finished every Solid Alibi job, every Rent Control building and every Itemized case. People have only just started.</li>
-        <li>A race longer than about six minutes can't be kept as a replay. Neither can a round of eighteen that you left and came back to. Solid Alibi, Rent Control and Itemized have no replays.</li>
+        <li>A machine has finished all eight small games. People have only just started, and the newest five have met nobody but the machine.</li>
+        <li>Nobody has listened to the voice yet, so some words may come out odd.</li>
+        <li>A race longer than about six minutes can't be kept as a replay. Neither can a round of eighteen that you left and came back to. The eight small games have no replays.</li>
         <li>In the bumper view, a car right in front can fill much of the screen.</li>
         <li>Golf draws less detail while the view moves, and sharpens when it stops.</li>
         <li>So far only a machine has been on the golf tour. Trainee is the gentlest level.</li>
@@ -237,7 +324,6 @@
       <p>No dates. The Firm has been burned by dates.</p>
       <h3>Planned</h3>
       <ul>
-        <li>Five more small games beside Solid Alibi, Rent Control and Itemized</li>
         <li>A driver's seat view for racing</li>
       </ul>
       <h3 style="margin-top:1.2rem">Ideas, not promises</h3>

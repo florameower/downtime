@@ -1,11 +1,11 @@
 @font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(fonts/atkinson-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(fonts/atkinson-700.woff2) format("woff2");font-display:swap}
-/* five activities, five colors, taken from the game */
+/* a color for each activity, taken from the game */
 :root{
   color-scheme:light;
   --day:#ffcb2e;--ink:#1b1933;--white:#fff;
-  --race:#c93a22;--golf:#2c7a34;--fish:#1d5ea8;--alibi:#54409a;--rent:#f4a04c;--item:#136f66;
+  --race:#c93a22;--golf:#2c7a34;--fish:#1d5ea8;--alibi:#54409a;--rent:#f4a04c;--item:#136f66;--glass:#9c2a63;--over:#9fdccb;--late:#26406e;--plant:#bfe07a;--client:#ff9a76;
   /* names that the controls panel and touch buttons use */
   --night:#1b1933;--floor:#2f2c55;--rule:#6460a0;--paper:#fff;--quiet:#d3d0ea;--sun:#ffcb2e;--chair:#ff7a5c;--sky:#9fd0ff;
   --display:Shrikhand,"Cooper Black","Georgia",serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;
@@ -47,12 +47,16 @@ header p{margin:0;font-size:1.2rem}
 .actions.left{justify-content:flex-start;margin:1rem 0 0}
 .play .note{text-align:center;margin-inline:auto}
 /* the menu: jump to an activity */
-.menu{display:grid;grid-template-columns:repeat(6,1fr)}
+.menu{display:grid;grid-template-columns:repeat(24,1fr)}
+.menu a{grid-column:span 3}.menu a:nth-child(-n+3){grid-column:span 8}
 .menu a{padding:1rem clamp(.6rem,1.6vw,1.4rem);font:400 clamp(1.05rem,1.8vw,1.5rem)/1.1 var(--display);text-decoration:none}
 .menu a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .menu a:focus-visible,.band a:focus-visible{outline-offset:-5px}
 .race{background:var(--race);color:var(--white)}.golf{background:var(--golf);color:var(--white)}.fish{background:var(--fish);color:var(--white)}
 .alibi{background:var(--alibi);color:var(--white)}.rent{background:var(--rent);color:var(--ink)}.item{background:var(--item);color:var(--white)}
+.glass{background:var(--glass);color:var(--white)}.over{background:var(--over);color:var(--ink)}.late{background:var(--late);color:var(--white)}
+.plant{background:var(--plant);color:var(--ink)}.client{background:var(--client);color:var(--ink)}
+@media (max-width:1180px){.menu a{grid-column:span 6}}
 /* one band per activity, its picture running off the edge of the page */
 .band{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;scroll-margin-top:0}
 .band>div{padding:clamp(1.6rem,3.6vw,3.2rem) var(--edge);max-width:44rem}
@@ -124,6 +128,7 @@ footer p{max-width:84ch}
   .band:nth-of-type(even)>img{order:0}
   .band:nth-of-type(even)>div{justify-self:start}
   .menu{grid-template-columns:1fr 1fr}
+  .menu a,.menu a:nth-child(-n+3){grid-column:span 1}.menu a:first-child{grid-column:1/-1}
 }
 @media (max-width:480px){.band dl{grid-template-columns:1fr;gap:0}.band dd{margin-bottom:.55rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
